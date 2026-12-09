@@ -3,26 +3,34 @@
 # https://github.com/nhsengland/nhse-rap-cookiecutter/blob/main/.gitignore
 # https://github.com/Birmingham-and-Solihull-ICS/BSOLproject/blob/main/.gitignore
 
+# Git is almost always case-insensitive, but dealing with confidential data 'almost always'
+# is not sufficient, and we should belt-and-braces to deal with case sensitivity for data files.
+
 # Data
-# Non-data lookup tables are allowed in 'lookups/'
 data/
-*.rds
-*.rda
-.RData
+[Dd][Aa][Tt][Aa]/
+*.[Rr][Da][Ss]
+*.[Ra][Da][Aa]
+*.[Cc][Ss][Vv]
+*.[Xx][Ll][Ss][Xx]
+*.[Rr][Dd]ata
+
+# Non-data lookup tables are allowed in 'lookups/'
+!lookups/**/*.[Cc][Ss][Vv]
 
 # Output
-output/
-outputs/
+[Oo][Uu][Tt][Pp][Uu][Tt]/
+[Oo][Uu][Tt][Pp][Uu][Tt][Ss]/
 
 # RStudio
 .Rproj.user/
 *.Rhistory
 .Rapp.history
-.Ruserdata
+.[Rr][Uu]serdata
 
 # Tableau
-*.hyper
-*.twbx
+*.[Hh][Yy][Pp][Ee][Rr]
+*.[Tt][Ww][Bb][Xx]
 
 # Quarto render artifacts (may appear in project root or scripts/)
 .quarto/
