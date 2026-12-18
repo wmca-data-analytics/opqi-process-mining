@@ -589,6 +589,21 @@ process_80per <- data_process6 %>%
 process_100per <- data_process6 %>% 
   filter_trace_frequency(percentage = 1.00)
 
+# Create process matrix
+process_matrix_100per_flow_time <- process_100per |> 
+  process_matrix(performance(FUN = median, units = "days")) |> 
+  arrange(desc(flow_time))
+
+process_matrix_100per_product <- process_100per |> 
+  process_matrix(performance(FUN = median, units = "days")) |> 
+  mutate(product = (n * flow_time)) |> 
+  arrange(desc(product))
+
+### Next steps
+# Take out IPTs in a new dataframe to map best practice timed pathways to it
+# Use Aditee's view of sites with DTT to look at process_matrix
+# Use my version with BPTP to see overview of worst performing aspects of pathways that exceed BPTP
+
 ### Generate the RMarkdown file#################################################
 rmarkdown::render("scripts/Gynae_Uterus_Process_Mining_WMCA.rmd",
                   output_dir = "outputs/",
