@@ -27,7 +27,7 @@ library(processcheckR)
 library(processmapR)
 
 # Read in files ################################################################
-setwd("~/GitHub/Process%20Mining")
+setwd("~/GitHub/opqi-process-mining")
 
 # Read in downloaded file from https://nwwcancerwaitingtimes.sdcs.digital.nhs.uk/ 
 data <- read.csv("data/01 AUG 2025 TO 31  JUL 2026 E56000007-E56000031 CCG RECORDS (1).csv")
@@ -180,12 +180,12 @@ data_process <- data_process |>
 # Find date range
 max_treatment_date <- data_process |> 
   select(TreatmentStartDateCancer) |> 
-  mutate(TreatmentStartDateCancer = as.Date(TreatmentStartDateCancer)) |> 
+  mutate(TreatmentStartDateCancer = lubridate::dmy(TreatmentStartDateCancer)) |> 
   summarise(max(TreatmentStartDateCancer))
 
 min_treatment_date <- data_process |> 
   select(TreatmentStartDateCancer) |> 
-  mutate(TreatmentStartDateCancer = as.Date(TreatmentStartDateCancer)) |> 
+  mutate(TreatmentStartDateCancer = lubridate::dmy(TreatmentStartDateCancer)) |> 
   summarise(min(TreatmentStartDateCancer))
 
 # Add Trust Site names abbreviated #############################################
@@ -541,7 +541,7 @@ data_process3 <- data_process2 %>%
 
 # Sort the dataframe to recognise timestamps
 data_process4 <- data_process3 %>% 
-  mutate(timestamp = as.Date(timestamp)) %>% 
+  mutate(timestamp = lubridate::dmy(timestamp)) %>% 
   group_by(CwtPatientRecordId) %>% 
   arrange(CwtPatientRecordId, !is.na(timestamp), timestamp) %>% 
   fill(timestamp, .direction = "up")
