@@ -48,90 +48,69 @@ See graphs below
 - The patient pathways show the patient journey from FDS to 31-day and 62-day pathways. Patients without criteria for these patient pathways are not visualised.
 
 * * * * *
-## The 30% most frequent pathways {.tabset .tabset-pills}
+## Key Areas of Focus {.tabset .tabset-pills}
 * * * * *
-### Absolute patient numbers
+
+### Process Matrix
 
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_30per)
+process_matrix_100per_product_plot
 ```
 
-### Relative patient numbers (%)
+### Table
 
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_30per, frequency("relative-case"))
-```
-
-### Median waiting times
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_30per, performance(median, "days"))
+DT::datatable(process_matrix_100per_product, filter = "top")
 ```
 
 * * * * *
-## The 50% most frequent pathways {.tabset .tabset-pills}
+## Patient Pathways {.tabset .tabset-pills}
 * * * * *
-### Absolute patient numbers
+
+### The 30% most frequent pathways
 
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_50per)
+process_map(process_30per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
 ```
 
-### Relative patient numbers (%)
+### The 50% most frequent pathways 
 
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_50per, frequency("relative-case"))
+process_map(process_50per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
 ```
 
-### Median waiting times
+### The 80% most frequent pathways 
 
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_50per, performance(median, "days"))
+process_map(process_80per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
+```
+
+### All pathways
+
+```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
+process_map(process_100per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
 ```
 
 * * * * *
-## The 80% most frequent pathways {.tabset .tabset-pills}
+## Annex
 * * * * *
-### Absolute patient numbers
 
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_80per)
-```
-
-### Relative patient numbers (%)
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_80per, frequency("relative-case"))
-```
-
-### Median waiting times
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_80per, performance(median, "days"))
-```
-
-* * * * *
-## All pathways {.tabset .tabset-pills}
-* * * * *
-### Absolute patient numbers
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_100per)
-```
-
-### Relative patient numbers (%)
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_100per, frequency("relative-case"))
-```
-
-### Median waiting times
-
-```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
-process_map(process_100per, performance(median, "days"))
-```
-
-### Annex
 ```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
 DT::datatable(data_patient_numbers_62, filter = "top")
 ```

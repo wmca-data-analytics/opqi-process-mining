@@ -589,15 +589,24 @@ process_80per <- data_process6 %>%
 process_100per <- data_process6 %>% 
   filter_trace_frequency(percentage = 1.00)
 
-# Create process matrix
-process_matrix_100per_flow_time <- process_100per |> 
-  process_matrix(performance(FUN = median, units = "days")) |> 
-  arrange(desc(flow_time))
+# Create process matrix ########################################################
 
-process_matrix_100per_product <- process_100per |> 
+# Remove Inter Provider Transfers to highlight issues between milestones
+process_100per_IPT_removed <- process_100per |> 
+  filter(!grepl("IPT Re", Stage))
+
+# Add filter for Best Practice Timed Pathways ###
+
+# Calculate product from patient volume and median waiting times
+process_matrix_100per_product <- process_100per_IPT_removed |> 
   process_matrix(performance(FUN = median, units = "days")) |> 
   mutate(product = (n * flow_time)) |> 
   arrange(desc(product))
+
+# Take top 20 products and visualise them
+process_matrix_100per_product_plot <- process_matrix_100per_product |> 
+  slice_max(product, n = 20) |> 
+  plot()
 
 ### Next steps
 # Take out IPTs in a new dataframe to map best practice timed pathways to it
