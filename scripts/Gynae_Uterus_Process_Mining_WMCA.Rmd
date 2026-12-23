@@ -108,6 +108,50 @@ process_map(process_100per,
 ```
 
 * * * * *
+## Inter Provider Transfer (IPT) - Patient Pathways {.tabset .tabset-pills}
+* * * * *
+
+### The 30% most frequent IPT pathways
+
+```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
+process_map(process_IPT_30per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
+```
+
+### The 50% most frequent IPT pathways 
+
+```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
+process_map(process_IPT_50per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
+```
+
+### The 80% most frequent IPT pathways 
+
+```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
+process_map(process_IPT_80per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
+```
+
+### All IPT pathways
+
+```{r echo=FALSE, fig.width=12, fig.height=10, dev='svglite', fig.ext='svg', echo=FALSE, message=FALSE, warning=FALSE}
+process_map(process_IPT_100per,
+            type_nodes = frequency("absolute"),
+            type_edges = performance(median, "days"),
+            sec_nodes = frequency("relative_case"),
+            sec_edges = frequency("absolute"))
+```
+
+* * * * *
 ## Annex
 * * * * *
 

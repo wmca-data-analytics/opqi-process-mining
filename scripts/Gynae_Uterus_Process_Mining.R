@@ -625,6 +625,30 @@ process_matrix_100per_product_plot <- process_matrix_100per_product |>
   slice_max(product, n = 30) |> 
   plot()  
 
+# Create IPT only pathway map ##################################################
+
+# Find patient numbers of IPT patient numbers
+IPT_patient_IDs <- tibble(process_100per) |> 
+  filter(grepl("^(IPT Request|IPT Received)", Stage)) |> 
+  select(CwtPatientRecordId) |> 
+  unique()
+
+IPT_patient_data <- process_100per |> 
+  filter(CwtPatientRecordId %in% IPT_patient_IDs$CwtPatientRecordId)
+
+# Filter IPT patients for X% most frequent pathways taken ######################
+process_IPT_30per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.30)
+
+process_IPT_50per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.50)
+
+process_IPT_80per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.80)
+
+process_IPT_100per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 1.00)
+
 ### Generate the RMarkdown file#################################################
 rmarkdown::render("scripts/Gynae_Uterus_Process_Mining_WMCA.rmd",
                   output_dir = "outputs/",
