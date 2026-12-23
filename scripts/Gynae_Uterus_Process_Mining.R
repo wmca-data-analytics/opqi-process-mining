@@ -682,6 +682,59 @@ process_80per <- data_process7 %>%
 process_100per <- data_process7 %>% 
   filter_trace_frequency(percentage = 1.00)
 
+# Create process matrix ########################################################
+# Remove Inter Provider Transfers to highlight issues between milestones
+process_100per_IPT_removed <- process_100per |> 
+  filter(!grepl("^(IPT Request|IPT Received|Consultant Upgrade)", Stage))
+
+# Calculate product from patient volume and median waiting times and add best practice timed pathways threshold_days
+treatments <- unique(data_process$CancerTreatmentModality)  
+treatments <- sub( "\\(.*", "", treatments) 
+
+process_matrix_100per_product <- process_100per_IPT_removed |> 
+  process_matrix(performance(FUN = median, units = "days")) |> 
+  mutate(product = (n * flow_time),
+         threshold_days = case_when(
+           grepl("RTT Start", antecedent) & grepl("FirstSeen", consequent) ~ 9,
+           grepl("FirstSeen", antecedent) & grepl("Diagnosis", consequent) ~ 19,
+           grepl("Diagnosis", antecedent) & grepl("Decision to Treat", consequent) ~ 3,
+           grepl("Decision to Treat", antecedent) & grepl(paste(treatments, collapse='|'), consequent) ~ 31),
+         delayed = flow_time > threshold_days)
+
+# Filter out the delays only and arrange by product (n * flow_time)
+process_matrix_100per_product <- process_matrix_100per_product |> 
+  filter(delayed == "TRUE") |> 
+  arrange(desc(product))
+
+# Take top 30 products and visualise them
+process_matrix_100per_product_plot <- process_matrix_100per_product |> 
+  slice_max(product, n = 30) |> 
+  plot()  
+
+# Create IPT only pathway map ##################################################
+
+# Find patient numbers of IPT patient numbers
+IPT_patient_IDs <- tibble(process_100per) |> 
+  filter(grepl("^(IPT Request|IPT Received)", Stage)) |> 
+  select(CwtPatientRecordId) |> 
+  unique()
+
+IPT_patient_data <- process_100per |> 
+  filter(CwtPatientRecordId %in% IPT_patient_IDs$CwtPatientRecordId)
+
+# Filter IPT patients for X% most frequent pathways taken ######################
+process_IPT_30per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.30)
+
+process_IPT_50per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.50)
+
+process_IPT_80per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 0.80)
+
+process_IPT_100per <- IPT_patient_data %>% 
+  filter_trace_frequency(percentage = 1.00)
+
 ### Generate the RMarkdown file#################################################
 rmarkdown::render("scripts/Gynae_Uterus_Process_Mining_Trusts.rmd",
                   output_file = paste0('Gynae_Uterus_Process_Mining_', x, '.html'),
