@@ -1,0 +1,34 @@
+---
+title: "`r tumour`"
+subtitle: "Areas of focus by site of decision to treat"
+output:
+  powerpoint_presentation:
+    reference_doc: !expr ref_doc
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(tidyverse)
+library(lubridate)
+library(bupaR)
+library(edeaR)
+library(eventdataR)
+library(processcheckR)
+library(processmapR)
+library(dplyr)
+library(flextable)
+```
+
+```{r sites, results='asis'}
+for (site in sort(unique(table_dtt_delayed$DTT_Site))) {
+
+  cat("\n\n## ", site, "\n\n", sep = "")
+
+  table_dtt_delayed |>
+    filter(DTT_Site == site) |>
+    select(From, To, `No.of Patients` = n, `Median days` = flow_time) |>
+    flextable() |>
+    autofit() |>
+    flextable_to_rmd()
+}
+```

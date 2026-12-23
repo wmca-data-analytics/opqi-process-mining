@@ -690,4 +690,7 @@ rmarkdown::render("scripts/Gynae_Uterus_Process_Mining_Trusts.rmd",
 )
 }
 
+### Create Powerpoint Deep Dive ################################################
+source("Scripts/Gynae_Uterus_Process_Mining_Powerpoint_Deep_Dive.R")
+
 # End ##########################################################################
