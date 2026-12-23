@@ -590,28 +590,40 @@ process_100per <- data_process6 %>%
   filter_trace_frequency(percentage = 1.00)
 
 # Create process matrix ########################################################
+### Next steps
+# Create process matrix plot with BPTP filters
+# Add Aditee's code into the separate r file and source it in the main script like an add on patch
+# Edit Aditee's .R and .rmd file for Gynae
+# Need a view of only patients that had inter provider transfers to see their journeys.
 
+################################################################################
 # Remove Inter Provider Transfers to highlight issues between milestones
 process_100per_IPT_removed <- process_100per |> 
-  filter(!grepl("IPT Re", Stage))
+  filter(!grepl("^(IPT Request|IPT Received|Consultant Upgrade)", Stage))
 
-# Add filter for Best Practice Timed Pathways ###
-
-# Calculate product from patient volume and median waiting times
+# Calculate product from patient volume and median waiting times and add best practice timed pathways threshold_days
+treatments <- unique(data_process$CancerTreatmentModality)  
+treatments <- sub( "\\(.*", "", treatments) 
+  
 process_matrix_100per_product <- process_100per_IPT_removed |> 
   process_matrix(performance(FUN = median, units = "days")) |> 
-  mutate(product = (n * flow_time)) |> 
+  mutate(product = (n * flow_time),
+         threshold_days = case_when(
+           grepl("RTT Start", antecedent) & grepl("FirstSeen", consequent) ~ 9,
+           grepl("FirstSeen", antecedent) & grepl("Diagnosis", consequent) ~ 19,
+           grepl("Diagnosis", antecedent) & grepl("Decision to Treat", consequent) ~ 3,
+           grepl("Decision to Treat", antecedent) & grepl(paste(treatments, collapse='|'), consequent) ~ 31),
+         delayed = flow_time > threshold_days)
+
+# Filter out the delays only and arrange by product (n * flow_time)
+process_matrix_100per_product <- process_matrix_100per_product |> 
+  filter(delayed == "TRUE") |> 
   arrange(desc(product))
 
-# Take top 20 products and visualise them
+# Take top 30 products and visualise them
 process_matrix_100per_product_plot <- process_matrix_100per_product |> 
-  slice_max(product, n = 20) |> 
-  plot()
-
-### Next steps
-# Take out IPTs in a new dataframe to map best practice timed pathways to it
-# Use Aditee's view of sites with DTT to look at process_matrix
-# Use my version with BPTP to see overview of worst performing aspects of pathways that exceed BPTP
+  slice_max(product, n = 30) |> 
+  plot()  
 
 ### Generate the RMarkdown file#################################################
 rmarkdown::render("scripts/Gynae_Uterus_Process_Mining_WMCA.rmd",
