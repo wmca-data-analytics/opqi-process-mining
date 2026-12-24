@@ -11,21 +11,29 @@ data/
 [Dd][Aa][Tt][Aa]/
 *.[Cc][Ss][Vv]
 *.[Xx][Ll][Ss][Xx]
+*.[Xx][Ll][Ss][Mm]
+*.[Xx][Ll][Ss][Bb]
 *.[Xx][Ll][Ss]
 *.[Xx][Ll][Tt][Xx]
-*.[Od][Ds][Ss]
-*.[Od][Tt][Ss]
+*.[Oo][Dd][Ss]
+*.[Oo][Tt][Ss]
 *.[Ss][Qq][Ll][Ii][Tt][Ee]
 
 # R data
-*.[Rr][Da][Ss]
-*.[Ra][Da][Aa]
-*.[Rr][Dd]ata
+*.[Rr][Dd][Ss]
+*.[Rr][Dd][Aa]
+*.[Rr][Dd][Aa][Tt][Aa]
 
 # Tableau data
 *.[Hh][Yy][Pp][Ee][Rr]
 *.[Tt][Ww][Bb][Xx]
 *.[Tt][Ww][Bb][Rr]
+
+# Archives (Git doesn't look inside them, and they might contain data)
+*.[Zz][Ii][Pp]
+*.[Tt][Aa][Rr]
+*.[Gg][Zz]
+*.7[Zz]
 
 # Non-data CSV lookup tables are allowed in 'lookups/'
 !lookups/**/*.[Cc][Ss][Vv]
@@ -35,6 +43,9 @@ data/
 [Oo][Uu][Tt][Pp][Uu][Tt][Ss]/
 
 # The remainder are support/admin files which are not required or complicate repos
+
+# Working notes and prototypes
+[Nn][Oo][Tt][Ee][Ss]/
 
 # RStudio
 .Rproj.user/
